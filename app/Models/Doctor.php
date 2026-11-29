@@ -6,5 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Doctor extends Model
 {
-    //
+     protected $fillable = [
+        'doctor_code',
+        'name',
+        'specialization',
+        'phone',
+        'is_active',
+    ];
 }

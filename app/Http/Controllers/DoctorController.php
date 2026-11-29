@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Doctor;
 
 class DoctorController extends Controller
 {
-     public function index()
+    public function index()
     {
-        return 'Data Dokter';
+        $doctors = Doctor::all();
+
+        return view('dokter.index', compact('doctors'));
     }
 }
