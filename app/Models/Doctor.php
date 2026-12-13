@@ -6,11 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Doctor extends Model
 {
-     protected $fillable = [
+    protected $fillable = [
         'doctor_code',
         'name',
         'specialization',
         'phone',
         'is_active',
+        'poli_id',
     ];
+
+    public function poli()
+    {
+        return $this->belongsTo(Poli::class);
+    }
+    public function registrations()
+{
+    return $this->hasMany(Registration::class);
+}
 }
