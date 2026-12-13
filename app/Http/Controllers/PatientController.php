@@ -5,14 +5,44 @@ namespace App\Http\Controllers;
 use App\Models\Patient;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Database\QueryException;
 
 class PatientController extends Controller
 {
-    public function index()
-    {
-        $patients = Patient::all();
-        return view('pasien.index', compact('patients'));
+ public function index(Request $request)
+{
+    $query = Patient::query();
+
+    if ($request->filled('search')) {
+        $search = $request->search;
+
+        $query->where(function ($q) use ($search) {
+            $q->where('name', 'like', "%$search%")
+              ->orWhere('medical_record_number', 'like', "%$search%");
+        });
     }
+
+    if ($request->filled('gender')) {
+        $query->where('gender', $request->gender);
+    }
+
+    $allowedSorts = ['name', 'medical_record_number', 'created_at'];
+
+    $sort = in_array($request->sort, $allowedSorts)
+        ? $request->sort
+        : 'name';
+
+    $direction = $request->direction === 'desc'
+        ? 'desc'
+        : 'asc';
+
+    $patients = $query
+        ->orderBy($sort, $direction)
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('pasien.index', compact('patients'));
+}
 
     public function create()
     {
@@ -67,11 +97,18 @@ class PatientController extends Controller
     }
 
     public function destroy(Patient $pasien)
-    {
+{
+    try {
         $pasien->delete();
-
-        return redirect()->route('pasien.index')
-            ->with('success', 'Data pasien berhasil dihapus.');
+    } catch (QueryException $e) {
+        return redirect()
+            ->route('pasien.index')
+            ->with('error', 'Pasien tidak bisa dihapus karena masih memiliki data pendaftaran.');
     }
+
+    return redirect()
+        ->route('pasien.index')
+        ->with('success', 'Data pasien berhasil dihapus.');
+}
 
 }
