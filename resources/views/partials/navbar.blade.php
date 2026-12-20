@@ -4,11 +4,30 @@
 <nav>
     @auth
         <a href="{{ route('dashboard') }}">Dashboard</a>
-        <a href="{{ route('pasien.index') }}">Pasien</a>
-        <a href="{{ route('dokter.index') }}">Dokter</a>
-        <a href="{{ route('poli.index') }}">Poli</a>
 
-        <span>Halo, {{ Auth::user()->name }}</span>
+        @if (in_array(Auth::user()->role, ['admin', 'registration']))
+            <a href="{{ route('pasien.index') }}">Pasien</a>
+        @endif
+
+        @if (Auth::user()->role === 'admin')
+            <a href="{{ route('dokter.index') }}">Dokter</a>
+            <a href="{{ route('poli.index') }}">Poli</a>
+        @endif
+
+        @php
+            $roleLabels = [
+                'admin' => 'Admin',
+                'registration' => 'Petugas Pendaftaran',
+                'doctor' => 'Dokter',
+                'pharmacist' => 'Apoteker',
+                'cashier' => 'Kasir',
+            ];
+        @endphp
+
+        <span>
+            {{ Auth::user()->name }}
+            ({{ $roleLabels[Auth::user()->role] ?? Auth::user()->role }})
+        </span>
 
         <form method="POST" action="{{ route('logout') }}" style="display:inline">
             @csrf
