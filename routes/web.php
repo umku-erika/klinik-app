@@ -7,6 +7,7 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PoliController;
 use App\Http\Controllers\RegistrationController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ReportController;
 
 Route::get('/klinik', function () {
     return 'Sistem Informasi Klinik';
@@ -36,4 +37,7 @@ Route::patch('/pendaftaran/{registration}/start', [RegistrationController::class
         Route::get('/dokter', [DoctorController::class, 'index'])->name('dokter.index');
         Route::get('/poli', [PoliController::class, 'index'])->name('poli.index');
     });
+
+    Route::get('/laporan/pendaftaran', [ReportController::class, 'registrations'])
+    ->name('laporan.pendaftaran');
 });

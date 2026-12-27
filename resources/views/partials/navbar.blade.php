@@ -7,6 +7,7 @@
 
         @if (in_array(Auth::user()->role, ['admin', 'registration']))
             <a href="{{ route('pasien.index') }}">Pasien</a>
+            <a href="{{ route('laporan.pendaftaran') }}">Laporan</a>
         @endif
 
         @if (Auth::user()->role === 'admin')
