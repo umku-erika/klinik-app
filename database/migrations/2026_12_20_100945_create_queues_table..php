@@ -11,7 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('queues', function (Blueprint $table) {
+        if (Schema::hasTable('queues')) {
+        return;
+    }
+
+    Schema::create('queues', function (Blueprint $table) {
         $table->id();
         $table->foreignId('registration_id')->constrained('registrations');
         $table->unsignedInteger('queue_number');
